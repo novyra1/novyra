@@ -1,0 +1,12 @@
+export default function OrdersPage() {
+  return (
+    <main className="min-h-screen bg-black text-white flex items-center justify-center">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold">My Orders</h1>
+        <p className="mt-3 text-gray-400">
+          Your orders will appear here.
+        </p>
+      </div>
+    </main>
+  );
+}
