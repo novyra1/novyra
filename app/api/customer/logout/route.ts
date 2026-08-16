@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+
+import { CUSTOMER_COOKIE_NAME } from "@/app/lib/customer-auth";
+
+export async function POST() {
+  try {
+    const response = NextResponse.json(
+      {
+        success: true,
+        message: "Logged out successfully.",
+      },
+      { status: 200 }
+    );
+
+    response.cookies.set({
+      name: CUSTOMER_COOKIE_NAME,
+      value: "",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+    });
+
+    return response;
+  } catch (error) {
+    console.error("Customer logout error:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Unable to logout.",
+      },
+      { status: 500 }
+    );
+  }
+}
